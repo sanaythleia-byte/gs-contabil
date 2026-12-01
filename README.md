@@ -1,7 +1,10 @@
 # GS Contábil — site institucional (redesign)
 
 Site estático (HTML + CSS + JS, sem build) da GS Contábil, assessoria contábil em Ananindeua – PA.
-Redesign do site publicado em https://gscontabilassessoria.vercel.app/, mantendo todos os textos, serviços, artigos e contatos.
+
+**Endereço oficial: https://gs-contabil.vercel.app**
+
+Redesign do site antigo (gscontabilassessoria.vercel.app, publicado por outra conta Vercel), mantendo todos os textos, serviços, artigos e contatos.
 
 ## Estrutura
 
@@ -14,6 +17,8 @@ favicon.svg           ícone do site
 assets/               logo, foto do escritório e capas dos artigos
 design-system/        decisões de design (MASTER.md)
 servidor-local.ps1    servidor para ver o site no PC (http://localhost:8081)
+sitemap.xml           lista de páginas para o Google
+robots.txt            libera a indexação e aponta o sitemap
 ```
 
 ## Ver no computador
@@ -24,9 +29,11 @@ powershell -ExecutionPolicy Bypass -File servidor-local.ps1 -Port 8081
 
 Depois abra http://localhost:8081.
 
-## Publicar na Vercel
+## Publicação
 
-Importe este repositório na Vercel (Add New → Project). Não há comando de build: a pasta raiz é publicada como está. O `vercel.json` ativa URLs limpas (`/artigos/mei-obrigacoes`), como no site atual.
+O projeto `gs-contabil` na Vercel está ligado a este repositório: cada `git push` na branch `main` publica o site em https://gs-contabil.vercel.app em cerca de 1 minuto. Não há comando de build; a pasta raiz é publicada como está. O `vercel.json` ativa URLs limpas (`/artigos/mei-obrigacoes`).
+
+Se o endereço mudar (por exemplo, para um domínio próprio), troque `https://gs-contabil.vercel.app` em: tags `canonical`/`og:*` e dados estruturados (`ld+json`) do `index.html` e dos artigos, `sitemap.xml` e `robots.txt`.
 
 ## O que mudou no redesign
 
