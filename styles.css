@@ -25,7 +25,8 @@
   --sky: #8fd3f0;             /* barras do logo */
   --sky-soft: #e8f6fc;
 
-  --whatsapp: #128c4a;
+  --whatsapp: #11823f;        /* verde WhatsApp acessível: 4.9:1 com texto branco */
+  --whatsapp-strong: #0c6a33;
 
   /* Tipografia */
   --font-heading: "Lexend", system-ui, sans-serif;
@@ -112,8 +113,8 @@ body { font-variant-numeric: tabular-nums; }
 .btn-ghost:hover { border-color: var(--text); }
 .btn-ghost-dark { border-color: #4a4a5c; color: var(--text-on-dark); background: transparent; }
 .btn-ghost-dark:hover { border-color: var(--text-on-dark); background: rgb(255 255 255 / .05); }
-.btn-whatsapp { background: var(--whatsapp); color: #fff; }
-.btn-whatsapp:hover { background: #0e7a40; }
+.btn-whatsapp { background: var(--whatsapp); border-color: var(--whatsapp); color: #fff; box-shadow: 0 8px 20px -10px rgb(17 130 63 / .7); }
+.btn-whatsapp:hover { background: var(--whatsapp-strong); border-color: var(--whatsapp-strong); }
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
@@ -490,10 +491,10 @@ body { font-variant-numeric: tabular-nums; }
 .whatsapp-float {
   position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
   display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
-  background: var(--whatsapp); color: #fff; box-shadow: 0 12px 28px -8px rgb(18 140 74 / .6);
+  background: var(--whatsapp); color: #fff; box-shadow: 0 12px 28px -8px rgb(17 130 63 / .6);
   transition: transform .2s var(--ease), background-color .2s var(--ease);
 }
-.whatsapp-float:hover { transform: scale(1.06); background: #0e7a40; }
+.whatsapp-float:hover { transform: scale(1.06); background: var(--whatsapp-strong); }
 .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
 
 /* ---------- Páginas de artigo ---------- */
@@ -530,8 +531,6 @@ body { font-variant-numeric: tabular-nums; }
 .article-cta .eyebrow { color: var(--brand-bright); margin-bottom: var(--s-3); }
 .article-cta h2 { margin-top: 0; color: #fff; }
 .article-cta p { color: var(--muted-on-dark); margin: var(--s-3) 0 var(--s-5); }
-.article-cta .btn { background: var(--brand-bright); color: var(--ink); }
-.article-cta .btn:hover { background: #f58ef0; }
 .article-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-6) !important; color: var(--brand); font-family: var(--font-heading); font-weight: 500; text-decoration: none; }
 .article-back:hover { text-decoration: underline; }
 .article-aside { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: var(--s-4); }
