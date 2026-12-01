@@ -206,15 +206,23 @@ body { font-variant-numeric: tabular-nums; }
 .check .icon { width: 14px; height: 14px; stroke-width: 2.5; }
 
 .hero-media { position: relative; }
-.hero-photo {
-  position: relative; border-radius: var(--radius-lg); overflow: hidden;
-  box-shadow: var(--shadow-lg); border: 1px solid rgb(255 255 255 / .08);
-  aspect-ratio: 4 / 4.2;
+/* Anel do logo atrás do retrato: traço fixo + arco azul que gira devagar */
+.hero-media::before, .hero-media::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: 78%; aspect-ratio: 1; top: -9%; right: -20%; border-radius: 50%;
 }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 38% center; }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(12 12 18 / .65)); }
+.hero-media::before { border: 2px solid rgb(239 107 233 / .3); box-shadow: inset 0 0 0 16px rgb(239 107 233 / .035); }
+.hero-media::after { border: 2px solid transparent; border-top-color: var(--sky); border-right-color: rgb(143 211 240 / .35); }
+/* Retrato: o rosto e a logomarca ficam livres; os cartões ficam sobre a mesa, à esquerda */
+.hero-photo {
+  position: relative; z-index: 1; border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-lg); border: 1px solid rgb(255 255 255 / .08);
+  aspect-ratio: 4 / 5;
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgb(12 12 18 / .6)); }
 .hero-badge {
-  position: absolute; left: -28px; bottom: 36px; z-index: 2;
+  position: absolute; left: -28px; bottom: -28px; z-index: 2;
   display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 14px;
   background: var(--surface); color: var(--text); border-radius: var(--radius); box-shadow: var(--shadow-lg);
   max-width: none; width: max-content;
@@ -224,7 +232,7 @@ body { font-variant-numeric: tabular-nums; }
 .hero-badge span { font-size: .9rem; color: var(--text-muted); }
 /* Motion graphic: anel + barras + linha de tendência (referência ao logo) */
 .hero-graphic {
-  position: absolute; right: -22px; top: 24px; z-index: 2;
+  position: absolute; left: -36px; bottom: 64px; z-index: 2;
   display: grid; justify-items: center; gap: 6px; width: 150px; padding: 14px 14px 12px;
   background: rgb(22 22 31 / .92); border: 1px solid var(--line-dark); border-radius: var(--radius);
   box-shadow: var(--shadow-lg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -570,6 +578,8 @@ body { font-variant-numeric: tabular-nums; }
 @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes ring-in { from { opacity: 0; transform: scale(.82) rotate(-40deg); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .js .hero .eyebrow { animation: rise .7s var(--ease-out) both; }
 .js .hero h1.is-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
@@ -584,6 +594,8 @@ body { font-variant-numeric: tabular-nums; }
 .js .hero-photo { animation: photo-in 1.1s var(--ease-out) .25s both; }
 .js .hero-graphic { animation: pop-in .7s var(--ease-out) .9s both, float 6s ease-in-out 2.4s infinite; }
 .js .hero-badge { animation: pop-in .7s var(--ease-out) 1.1s both; }
+.js .hero-media::before { animation: ring-in 1.4s var(--ease-out) .5s both; }
+.js .hero-media::after { animation: ring-in 1.4s var(--ease-out) .7s both, spin 18s linear 2.1s infinite; }
 .js .g-ring { animation: draw 1.4s var(--ease-out) 1s both; }
 .js .g-bar { animation: grow .7s var(--ease-out) both; }
 .js .g-bar:nth-of-type(1) { animation-delay: 1.3s; }
@@ -695,6 +707,13 @@ body { font-variant-numeric: tabular-nums; }
   .journey-intro .steps { margin-top: 0; }
 }
 
+/* Computador com tela estreita: retrato menor, cartão do gráfico compacto */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .hero-graphic { width: 124px; padding: 10px; }
+  .hero-graphic svg { width: 84px; height: 84px; }
+  .g-label { display: none; }
+}
+
 @media (max-width: 960px) {
   :root { --header-h: 64px; }
   .menu-toggle { display: inline-flex; }
@@ -720,10 +739,12 @@ body { font-variant-numeric: tabular-nums; }
   .hero-grid, .split, .planning-grid, .about-grid, .faq-grid, .location-grid, .article-hero-grid, .article-reading-grid { grid-template-columns: 1fr; gap: var(--s-7); }
   .hero-grid { padding: var(--s-7) 0 var(--s-8); }
   .pillars { margin-top: 0; padding-top: var(--s-7); }
-  .hero-media { max-width: 600px; }
-  .hero-photo { aspect-ratio: 16 / 11; }
-  .hero-badge { left: 16px; bottom: 16px; }
-  .hero-graphic { right: 16px; top: 16px; }
+  .hero-media { max-width: 520px; }
+  .hero-photo { aspect-ratio: 1 / 1; }
+  .hero-photo img { object-position: 50% 12%; }
+  .hero-media::before, .hero-media::after { width: 64%; top: -7%; right: -12%; }
+  .hero-badge { left: 16px; bottom: -28px; }
+  .hero-graphic { left: 16px; top: 56%; bottom: auto; }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .pillars-grid { grid-template-columns: 1fr; }
   .pillar + .pillar { border-left: 0; border-top: 1px solid var(--line); }
@@ -757,10 +778,13 @@ body { font-variant-numeric: tabular-nums; }
   .pillar { flex-direction: column; gap: var(--s-3); padding: var(--s-5); }
   .hero-badge strong { white-space: normal; }
   .hero-actions .btn { flex: 1 1 100%; }
-  .hero-graphic { width: 112px; padding: 10px; top: 12px; right: 12px; }
+  .hero-media { max-width: 440px; }
+  .hero-photo { aspect-ratio: 4 / 5; }
+  .hero-photo img { object-position: 50% 18%; }
+  .hero-graphic { width: 100px; padding: 10px; left: 10px; top: auto; bottom: 64px; }
   .hero-graphic svg { width: 76px; height: 76px; }
   .g-label { display: none; }
-  .hero-badge { position: relative; left: auto; right: auto; bottom: auto; margin: -36px 16px 0; max-width: none; width: auto; }
+  .hero-badge { left: 12px; right: 12px; bottom: -36px; width: auto; }
   .services-grid, .why-grid { grid-template-columns: 1fr; }
   .audience-card, .audience-card:nth-child(4), .audience-card:nth-child(5) { grid-column: span 6; }
   .assistant-fields { grid-template-columns: 1fr; }

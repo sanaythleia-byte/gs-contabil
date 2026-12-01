@@ -87,6 +87,7 @@
   const mobileBar = $('.mobile-bar');
   const hero = $('.hero') || $('.article-hero');
   const parallaxImg = !reduceMotion && finePointer ? $('[data-parallax]') : null;
+  const wideHero = window.matchMedia('(min-width: 961px)');
   const steps = $('[data-steps]');
   let lastY = window.scrollY;
   let ticking = false;
@@ -107,8 +108,11 @@
     mobileBar?.classList.toggle('is-visible', y > heroEnd);
     toTop?.classList.toggle('is-visible', y > window.innerHeight * 1.5);
 
-    if (parallaxImg && y < window.innerHeight * 1.2) {
-      parallaxImg.style.transform = `translateY(${y * 0.06}px) scale(1.08)`;
+    // Parallax só com o retrato ao lado do texto; deslocamento limitado para o rosto
+    // e a logomarca da foto não passarem por baixo dos cartões.
+    if (parallaxImg) {
+      if (!wideHero.matches) parallaxImg.style.transform = '';
+      else if (y < window.innerHeight * 1.2) parallaxImg.style.transform = `translateY(${Math.min(y * 0.05, 16)}px) scale(1.06)`;
     }
 
     if (steps) {

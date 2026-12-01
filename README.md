@@ -72,3 +72,11 @@ Se o endereço mudar (por exemplo, para um domínio próprio), troque `https://g
 - Tablet e celular: artigos viram carrossel deslizável.
 - Celular deitado: topo compacto. Impressão: sem menus e botões flutuantes.
 - Foto do escritório em 2 tamanhos (800px para celular: 53 KB em vez de 261 KB).
+
+## Versão 3 — retrato no topo
+
+- Foto da profissional da GS Contábil no topo do site (`assets/gs-contabil-atendimento.jpg`, com versão de 560px para celular). A foto do escritório continua na seção "Sobre" e como imagem de compartilhamento.
+- Enquadramento por tela: retrato 4:5 no computador e no celular, quadrado no tablet. O rosto e a logomarca da parede ficam sempre livres; os cartões "Crescimento com estratégia" e "Atendimento em Ananindeua" ficam sobre a mesa, à esquerda.
+- Anel do logo atrás da foto, com um arco azul girando devagar (desligado em "reduzir movimento").
+- Efeito de profundidade ao rolar só no computador e com deslocamento limitado.
+- Botões de WhatsApp em verde (#11823f, contraste 4,9:1 com texto branco).
